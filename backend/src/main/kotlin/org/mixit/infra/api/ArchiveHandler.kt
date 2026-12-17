@@ -12,9 +12,11 @@ import org.mixit.domain.spi.EventRepository
 import org.mixit.domain.spi.PeopleRepository
 import org.mixit.domain.spi.TalkRepository
 import org.mixit.infra.config.WebContext
+import kotlinx.datetime.toJavaLocalDate
 import org.springframework.http.MediaType
 import org.springframework.stereotype.Component
 import org.springframework.web.servlet.function.ServerResponse
+import java.time.LocalDate
 
 @Component
 class ArchiveHandler(
@@ -43,6 +45,7 @@ class ArchiveHandler(
                 sponsors = peopleRepository.findSponsorByYear(CURRENT_YEAR),
                 talksByTheme = talksByTheme,
                 talksByTopic = talksByTopic,
+                editionCount = eventRepository.findAll().count { !it.start.toJavaLocalDate().isAfter(LocalDate.now()) },
             ),
         )
     }
