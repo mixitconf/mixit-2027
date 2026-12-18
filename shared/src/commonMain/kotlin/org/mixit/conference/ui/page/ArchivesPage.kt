@@ -36,6 +36,7 @@ fun renderArchives(
     @Suppress("UNUSED_PARAMETER") sponsors: List<Sponsor>,
     talksByTheme: Map<Theme, List<Talk>>,
     talksByTopic: Map<Topic, List<Talk>>,
+    editionCount: Int,
 ) =
     renderTemplate(context, event) {
         val allTalks = (talksByTheme.values.flatten() + talksByTopic.values.flatten()).distinctBy { it.id }
@@ -50,7 +51,7 @@ fun renderArchives(
             intro = context.i18n("archives.v2.intro"),
             meta = {
                 stat(allTalks.size, context.i18n("archives.topic.count"))
-                stat(years.size, context.i18n("archives.v2.editions"))
+                stat(editionCount, context.i18n("archives.v2.editions"))
                 stat(themes.size, context.i18n("archives.v2.themes"))
             },
         )
